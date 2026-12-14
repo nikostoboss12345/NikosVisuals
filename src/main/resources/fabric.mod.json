@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "nikosvisuals",
+  "version": "${version}",
+  "name": "NikosVisuals",
+  "description": "Visual modules: Color Saturation, Animations, View Model, Target HUD, Target Render, Hit Sound, Name Tag, Tracers.",
+  "authors": ["Nikos"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.nikos.visuals.NikosVisualsClient"] },
+  "mixins": ["nikosvisuals.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

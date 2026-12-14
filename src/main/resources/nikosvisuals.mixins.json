@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "dev.nikos.visuals.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "GameRendererAccessor",
+    "HeldItemRendererMixin",
+    "LivingEntityMixin",
+    "LivingEntityRendererMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
