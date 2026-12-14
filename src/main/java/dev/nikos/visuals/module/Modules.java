@@ -25,7 +25,6 @@ public final class Modules {
             SATURATION, ANIMATIONS, VIEW_MODEL, TARGET_HUD,
             TARGET_RENDER, HIT_SOUND, NAME_TAG, TRACERS);
 
-    /** Color Saturation - post-process shader, 5 presets: 0.0 / 0.5 / 1.5 / 2.0 / 3.0 (6th = neutral 1.0) */
     public static final class Saturation extends Module {
         public final Setting level = add(new Setting("Level", 0, 4, 1, 2));
         private static final Identifier[] IDS = new Identifier[6];
@@ -41,4 +40,58 @@ public final class Modules {
             if (enabled) want = IDS[(int) level.get()];
             else want = applied != null ? IDS[5] : null;
             if (!Objects.equals(want, applied) && want != null) {
-                ((GameRendererAccessor) mc.gameRenderer).nikos$setPostProcesso
+                ((GameRendererAccessor) mc.gameRenderer).nikos$setPostProcessor(want);
+                applied = want;
+            }
+        }
+    }
+
+    public static final class Animations extends Module {
+        public final Setting swingDuration = add(new Setting("Swing Duration", 1, 20, 1, 12));
+        public Animations() { super("Animations"); }
+    }
+
+    public static final class ViewModel extends Module {
+        public final Setting x = add(new Setting("X", -1f, 1f, 0.05f, 0f));
+        public final Setting y = add(new Setting("Y", -1f, 1f, 0.05f, 0f));
+        public final Setting z = add(new Setting("Z", -1.5f, 1f, 0.05f, 0f));
+        public final Setting scale = add(new Setting("Scale", 0.1f, 2f, 0.05f, 1f));
+        public ViewModel() { super("View Model"); }
+    }
+    public static final class TargetHud extends Module {
+        public final Setting posX = add(new Setting("Pos X", 0f, 1f, 0.01f, 0.55f));
+        public final Setting posY = add(new Setting("Pos Y", 0f, 1f, 0.01f, 0.6f));
+        public TargetHud() { super("Target HUD"); }
+    }
+
+    public static final class TargetRender extends Module {
+        public final Setting hue = add(new Setting("Hue", 0f, 1f, 0.01f, 0f));
+        public TargetRender() { super("Target Render"); }
+    }
+
+    public static final class HitSound extends Module {
+        public final Setting sound = add(new Setting("Sound", 0, 3, 1, 0));
+        public final Setting volume = add(new Setting("Volume", 0f, 1f, 0.05f, 0.8f));
+        public final Setting pitch = add(new Setting("Pitch", 0.5f, 2f, 0.05f, 1f));
+        public HitSound() { super("Hit Sound"); }
+
+        public SoundEvent event() {
+            return switch ((int) sound.get()) {
+                case 1 -> SoundEvents.ENTITY_PLAYER_ATTACK_CRIT;
+                case 2 -> SoundEvents.ENTITY_ARROW_HIT_PLAYER;
+                case 3 -> SoundEvents.ENTITY_PLAYER_LEVELUP;
+                default -> SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP;
+            };
+        }
+    }
+
+    public static final class NameTag extends Module {
+        public NameTag() { super("Name Tag"); }
+    }
+
+    public static final class Tracers extends Module {
+        public final Setting hue = add(new Setting("Hue", 0f, 1f, 0.01f, 0.5f));
+        public final Setting range = add(new Setting("Range", 8f, 256f, 1f, 128f));
+        public Tracers() { super("Tracers"); }
+    }
+}
